@@ -63,7 +63,7 @@ export default function Contact() {
       {/* Background image with strong overlay */}
       <div className="absolute inset-0">
         <Image
-          src="/images/house-front.png"
+          src="/images/project-sunset-sheathing.jpg"
           alt=""
           fill
           className="object-cover opacity-10"

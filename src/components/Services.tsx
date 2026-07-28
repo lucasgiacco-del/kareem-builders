@@ -25,6 +25,8 @@ const specialties = [
   "Driveways",
   "Pergolas",
   "Painting",
+  "House Lighting",
+  "Excavation & Demolition",
 ];
 
 export default function Services() {

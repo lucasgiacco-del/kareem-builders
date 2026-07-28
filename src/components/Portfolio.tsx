@@ -4,35 +4,89 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-const projects = [
+/** Feature shot — wide landscape, anchors the grid. Only this one carries a label. */
+const feature = {
+  src: "/images/project-sunset-sheathing.jpg",
+  alt: "Custom home exterior sheathed and roofed at sunset",
+  label: "Custom Build — Dried In",
+};
+
+/** Two tall shots stacked beside the feature. */
+const featureSide = [
   {
-    src: "/images/house-front.png",
-    alt: "Custom home front elevation",
-    label: "Custom Build",
+    src: "/images/project-frame-dusk.jpg",
+    alt: "Full frame construction with roof trusses set at dusk",
   },
   {
-    src: "/images/house-sunset.png",
-    alt: "Custom home at dusk",
-    label: "Custom Build",
-  },
-  {
-    src: "/images/house-back.png",
-    alt: "Custom home rear elevation",
-    label: "Custom Build",
-  },
-  {
-    src: "/images/house-construction.png",
-    alt: "Framing in progress",
-    label: "Framing In Progress",
+    src: "/images/project-jobsite.jpg",
+    alt: "Kareem Builders truck and crew on an active job site",
   },
 ];
 
+/** Bottom row — four portrait project shots. */
+const gallery = [
+  {
+    src: "/images/project-zip-exterior.jpg",
+    alt: "Home fully wrapped in weatherproof sheathing",
+  },
+  {
+    src: "/images/project-covered-porch.jpg",
+    alt: "Covered porch framing with exposed timber posts",
+  },
+  {
+    src: "/images/project-foundation.jpg",
+    alt: "Poured foundation forms on a new construction site",
+  },
+  {
+    src: "/images/project-wall-framing.jpg",
+    alt: "Exterior wall framing on a new custom home",
+  },
+];
+
+/** Image tile. Label is optional — most tiles let the photo speak for itself. */
+function Tile({
+  src,
+  alt,
+  label,
+  priority = false,
+}: {
+  src: string;
+  alt: string;
+  label?: string;
+  priority?: boolean;
+}) {
+  return (
+    <>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        priority={priority}
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        className="object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+      {label ? (
+        <>
+          <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/10 to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
+            <p className="font-display text-xl sm:text-2xl text-white leading-tight transition-transform duration-500 group-hover:-translate-y-1">
+              {label}
+            </p>
+          </div>
+        </>
+      ) : (
+        <div className="absolute inset-0 bg-obsidian/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      )}
+    </>
+  );
+}
+
 export default function Portfolio() {
   return (
-    <section id="work" className="py-24 bg-obsidian">
+    <section id="work" className="py-20 sm:py-24 bg-obsidian">
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-16 gap-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 sm:mb-16 gap-8">
           <div>
             <p className="section-label mb-4">Our Work</p>
             <h2 className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-light leading-none text-white">
@@ -50,53 +104,34 @@ export default function Portfolio() {
           </Link>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/5">
-          {/* Large feature image */}
+        {/* Top block — feature + two stacked */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-px bg-white/5 mb-px">
           <div className="lg:col-span-2 group relative aspect-[4/3] overflow-hidden bg-dark-gray">
-            <Image
-              src={projects[0].src}
-              alt={projects[0].alt}
-              fill
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="absolute bottom-0 left-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-              <p className="font-display text-xl text-white">{projects[0].label}</p>
-            </div>
+            <Tile {...feature} priority />
           </div>
 
-          {/* Right column — stacked */}
           <div className="flex flex-col gap-px">
-            {[projects[1], projects[2]].map((p) => (
-              <div key={p.src} className="group relative aspect-square overflow-hidden bg-dark-gray">
-                <Image
-                  src={p.src}
-                  alt={p.alt}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                <div className="absolute bottom-0 left-0 p-5 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                  <p className="font-display text-lg text-white">{p.label}</p>
-                </div>
+            {featureSide.map((p) => (
+              <div
+                key={p.src}
+                className="group relative aspect-[4/3] lg:aspect-auto lg:flex-1 overflow-hidden bg-dark-gray"
+              >
+                <Tile {...p} />
               </div>
             ))}
           </div>
+        </div>
 
-          {/* Bottom full-width */}
-          <div className="lg:col-span-3 group relative h-80 overflow-hidden bg-dark-gray">
-            <Image
-              src={projects[3].src}
-              alt={projects[3].alt}
-              fill
-              className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-obsidian/70 via-obsidian/20 to-transparent" />
-            <div className="absolute inset-0 flex items-center px-10">
-              <p className="font-display text-3xl text-white">{projects[3].label}</p>
+        {/* Bottom block — four portrait tiles */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5">
+          {gallery.map((p) => (
+            <div
+              key={p.src}
+              className="group relative aspect-[4/3] sm:aspect-[3/4] overflow-hidden bg-dark-gray"
+            >
+              <Tile {...p} />
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

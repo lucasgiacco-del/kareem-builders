@@ -72,7 +72,7 @@ src/
     Navbar.tsx        # Sticky nav + mobile menu
     Hero.tsx          # Full-screen hero
     FeaturesBar.tsx   # 4-pillar strip
-    Services.tsx      # Specialties (2 categories + 21 trades)
+    Services.tsx      # Specialties (2 categories + 23 trades)
     Portfolio.tsx     # Photo grid
     Process.tsx       # 4-step process
     Contact.tsx       # Call/email CTAs + quote form

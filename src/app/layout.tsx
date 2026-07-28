@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Jost, DM_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -40,6 +41,7 @@ export default function RootLayout({
         className={`${cormorant.variable} ${jost.variable} ${dmMono.variable} antialiased bg-obsidian text-white`}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );

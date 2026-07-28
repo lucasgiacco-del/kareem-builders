@@ -18,8 +18,8 @@ const features = [
   },
   {
     icon: MapPin,
-    title: "NY · NJ · CT · PA · NE · KS",
-    desc: "Six states served.",
+    title: "NY · NJ · CT · PA · NE · KS · CO",
+    desc: "Seven states served.",
   },
 ];
 
@@ -31,9 +31,8 @@ export default function FeaturesBar() {
           {features.map((f, i) => (
             <div
               key={f.title}
-              className={`group flex items-center gap-5 px-8 py-8 hover:bg-mid-gray transition-colors duration-300 ${
-                i < features.length - 1 ? "border-r border-white/5" : ""
-              }`}
+              className={`group flex items-center gap-5 px-8 py-8 hover:bg-mid-gray transition-colors duration-300 ${i < features.length - 1 ? "border-r border-white/5" : ""
+                }`}
             >
               <div className="flex-shrink-0 w-10 h-10 border border-gold/30 group-hover:border-gold/60 flex items-center justify-center transition-colors duration-300">
                 <f.icon size={18} className="text-gold/60 group-hover:text-gold transition-colors duration-300" />
